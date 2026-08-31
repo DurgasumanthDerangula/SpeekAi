@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Mic, Square, Shield, RotateCw, ArrowRight, LogOut, CheckCircle, AlertTriangle, MessageSquare, Clock, Gauge, Play, Activity } from 'lucide-react';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, ResponsiveContainer } from 'recharts';
+import { API_URL } from '../config';
 
 const QUESTION_BANK = {
     Beginner: [
@@ -214,7 +215,7 @@ export default function HRInterview({ onExit }) {
             formData.append('transcriptText', transcript);
             formData.append('duration', recordingDuration);
 
-            const response = await fetch('http://127.0.0.1:8000/api/analyze', {
+            const response = await fetch(`${API_URL}/api/analyze`, {
                 method: 'POST',
                 body: formData
             });

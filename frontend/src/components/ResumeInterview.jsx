@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Upload, FileText, File, Mic, Square, Shield, CheckCircle, Activity, ChevronRight, Award, Briefcase, Code, Terminal, BrainCircuit, Play, RotateCw } from 'lucide-react';
+import { API_URL } from '../config';
 
 export default function ResumeInterview({ onExit }) {
     const [view, setView] = useState('upload'); // upload, parsing, profile, interview, processing, postAnswer, completed
@@ -450,7 +451,7 @@ export default function ResumeInterview({ onExit }) {
             formData.append('transcriptText', transcript);
             formData.append('duration', recordingDuration);
 
-            const response = await fetch('http://127.0.0.1:8000/api/analyze-technical', {
+            const response = await fetch(`${API_URL}/api/analyze-technical`, {
                 method: 'POST',
                 body: formData
             });

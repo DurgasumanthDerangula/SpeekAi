@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Mic, Square, Shield, RotateCw, ArrowRight, LogOut, CheckCircle, AlertTriangle, MessageSquare, Clock, Gauge, Activity, Code, Database, Network, Cpu, Layout, Layers, Terminal, BarChart } from 'lucide-react';
 import { TECH_QUESTIONS } from '../data/techQuestions';
+import { API_URL } from '../config';
 
 export default function DataScienceInterview({ onExit }) {
     const [view, setView] = useState('difficulty'); // difficulty, question, processing, result, completed
@@ -159,7 +160,7 @@ export default function DataScienceInterview({ onExit }) {
             formData.append('transcriptText', transcript);
             formData.append('duration', recordingDuration);
 
-            const response = await fetch('http://127.0.0.1:8000/api/analyze-technical', {
+            const response = await fetch(`${API_URL}/api/analyze-technical`, {
                 method: 'POST',
                 body: formData
             });

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Mic, BarChart2, Shield, Play, Activity } from 'lucide-react';
+import { API_URL } from './config';
 import Home from './components/Home';
 import Topics from './components/Topics';
 import Recording from './components/Recording';
@@ -50,7 +51,7 @@ function App() {
         formData.append('duration', duration);
 
         try {
-            const response = await fetch('http://127.0.0.1:8000/api/analyze', {
+            const response = await fetch(`${API_URL}/api/analyze`, {
                 method: 'POST',
                 body: formData
             });
